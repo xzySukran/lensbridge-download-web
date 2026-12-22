@@ -6,8 +6,8 @@
   "sha256": "",
   "size": 0,
   "min_windows_build": 22000,
-  "page": "https://lensbridge.GANTI-AKUN.workers.dev/",
-  "phone_url": "https://lensbridge-cam.GANTI-AKUN.workers.dev/",
+  "page": "https://lensbridge.system-project.workers.dev/",
+  "phone_url": "https://lensbridge-cam.system-project.workers.dev/",
   "notes": [
     "Rilis pertama: kamera iPhone/iPad sebagai webcam Windows 11 lewat Safari.",
     "Pengaturan resolusi, frame rate, dan kualitas dari Control Panel.",
