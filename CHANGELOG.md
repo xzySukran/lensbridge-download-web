@@ -1,5 +1,9 @@
 # Changelog – download-web
 
+## 1.2.2 – 2026-12-23
+
+- Halaman boleh ditampilkan sebagai pratinjau (iframe) **hanya** di portofolio `https://porto-project.pages.dev` (CSP `frame-ancestors`); `X-Frame-Options: DENY` dihapus karena menggantikannya.
+
 ## 1.2.1 – 2026-12-23
 
 - Tombol **GitHub** berlogo di samping tombol unduh, ikon GitHub di navigasi, dan tautan di footer; semuanya mengarah ke repo utama `xzySukran/lensbridge`.
