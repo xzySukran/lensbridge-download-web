@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f12">
+  <title>LensBridge – Unduh untuk Windows</title>
+  <meta name="description" content="Jadikan kamera iPhone atau iPad webcam untuk PC Windows 11. Cukup Safari di iPhone.">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/download.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./"><span class="ring" aria-hidden="true"></span>LensBridge</a>
+    <span class="nav-version" id="navVersion"></span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Untuk Windows 11 · iPhone &amp; iPad</p>
+        <h1>Kamera iPhone jadi webcam PC.<br><span>Tanpa aplikasi di iPhone.</span></h1>
+        <p class="lead">Pasang satu file di PC, buka Safari di iPhone, masukkan kode dan PIN. Kamera langsung muncul sebagai
+          <b>LensBridge Camera</b> di Zoom, Teams, Google Meet, OBS, dan aplikasi lain.</p>
+        <div class="cta">
+          <a id="downloadBtn" class="btn" href="#" download>
+            <span class="btn-title">Unduh untuk Windows</span>
+            <span class="btn-sub" id="btnSub">setupinstaller.exe</span>
+          </a>
+          <p class="cta-note" id="ctaNote">Software dan driver kamera virtual terpasang sekaligus.</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="pc">
+          <div class="pc-screen">
+            <div class="pc-code"><small>KODE</small>K7M-2QX</div>
+            <div class="pc-code pin"><small>PIN</small>482 915</div>
+          </div>
+        </div>
+        <div class="phone"><div class="phone-screen"><span class="ring big"></span></div></div>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle">Cara pakai</h2>
+      <ol>
+        <li><b>Jalankan setupinstaller.exe</b><span>Klik "Ya" saat Windows meminta izin administrator. Software dan driver kamera terpasang otomatis.</span></li>
+        <li><b>Buka LensBridge di PC</b><span>Control Panel menampilkan kode, PIN, dan kode QR.</span></li>
+        <li><b>Buka Safari di iPhone</b><span id="phoneStep">Masuk ke alamat yang tertera di Control Panel (atau pindai QR), lalu ketik kode dan PIN.</span></li>
+        <li><b>Pilih "LensBridge Camera"</b><span>Di Zoom/Teams/OBS. Atur resolusi, frame rate, dan kualitas dari Control Panel.</span></li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Persyaratan</h3>
+        <ul>
+          <li>Windows 11 (build 22000 atau lebih baru), 64-bit</li>
+          <li>iPhone/iPad dengan iOS/iPadOS 15+ dan Safari</li>
+          <li>Koneksi internet di PC dan iPhone (Wi-Fi yang sama = latensi terendah)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Keamanan</h3>
+        <ul>
+          <li>PIN tidak pernah dikirim ke server (PAKE)</li>
+          <li>Video terenkripsi end-to-end (DTLS-SRTP)</li>
+          <li>Kode dan PIN diganti otomatis setelah 3× PIN salah</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Windows SmartScreen</h3>
+        <p>Bila muncul "Windows melindungi PC Anda", pilih <b>Info selengkapnya</b> › <b>Tetap jalankan</b>. Cocokkan dulu checksum di bawah dengan file yang Anda unduh.</p>
+      </div>
+    </section>
+
+    <section class="release" aria-labelledby="releaseTitle">
+      <h2 id="releaseTitle">Rilis <span id="relVersion">–</span></h2>
+      <p class="meta" id="relMeta"></p>
+      <ul id="relNotes"></ul>
+      <details id="checksum" hidden>
+        <summary>SHA-256</summary>
+        <code id="sha"></code>
+        <p class="hint">PowerShell: <code>Get-FileHash .\setupinstaller.exe</code></p>
+      </details>
+      <p class="hint">Untuk menghapus: Pengaturan › Aplikasi › LensBridge › Copot pemasangan.</p>
+    </section>
+  </main>
+
+  <footer class="foot">LensBridge · <span id="footVersion"></span></footer>
+</body>
+</html>

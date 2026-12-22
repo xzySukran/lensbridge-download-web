@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-21",
+  "file": "setupinstaller.exe",
+  "url": "https://github.com/xzySukran/lensbridge-system/releases/download/desktop-v1.0.0/setupinstaller.exe",
+  "sha256": "",
+  "size": 0,
+  "min_windows_build": 22000,
+  "page": "https://lensbridge.GANTI-AKUN.workers.dev/",
+  "phone_url": "https://lensbridge-cam.GANTI-AKUN.workers.dev/",
+  "notes": [
+    "Rilis pertama: kamera iPhone/iPad sebagai webcam Windows 11 lewat Safari.",
+    "Pengaturan resolusi, frame rate, dan kualitas dari Control Panel.",
+    "Pairing dengan kode + PIN, terenkripsi end-to-end."
+  ]
+}

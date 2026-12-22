@@ -1,0 +1,16 @@
+{
+  "name": "lensbridge-download-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LensBridge – halaman unduh setupinstaller.exe",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "release": "node scripts/set-latest.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
