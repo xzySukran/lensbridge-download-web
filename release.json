@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "released": "2026-12-22",
+  "source_url": "https://github.com/xzySukran/lensbridge-system/releases/download/desktop-v2.0.0/setupinstaller.exe",
+  "sha256": "",
+  "size": 0,
+  "min_windows_build": 22000,
+  "page": "https://lensbridge.system-project.workers.dev/",
+  "phone_url": "https://lensbridge-cam.system-project.workers.dev/",
+  "notes": [
+    "Percantik kamera: haluskan kulit, kecerahan, kontras, saturasi, kehangatan + preset.",
+    "Orientasi otomatis dan tombol Landscape-kan; putar 90° dan cermin.",
+    "Delay lebih rendah: koneksi langsung lewat Wi-Fi, encoder mulai di bitrate penuh, pemulihan paket adaptif.",
+    "Tersambung di jaringan bermasalah (DNS diblokir, IPv6 rusak) tanpa mengubah pengaturan Windows.",
+    "Installer & uninstaller baru dengan ikon, izin Windows Firewall otomatis, dan opsi hapus semua data."
+  ]
+}

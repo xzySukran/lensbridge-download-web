@@ -4,90 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0f12">
-  <title>LensBridge – Unduh untuk Windows</title>
-  <meta name="description" content="Jadikan kamera iPhone atau iPad webcam untuk PC Windows 11. Cukup Safari di iPhone.">
+  <meta name="referrer" content="no-referrer">
+  <title>LensBridge – Kamera iPhone jadi webcam PC</title>
+  <meta name="description" content="Jadikan kamera iPhone atau iPad webcam jernih dengan delay rendah untuk PC Windows 11. Cukup Safari di iPhone.">
   <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/download.js"></script>
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="./"><span class="ring" aria-hidden="true"></span>LensBridge</a>
-    <span class="nav-version" id="navVersion"></span>
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">LensBridge</a>
+    <nav class="links" aria-label="Navigasi">
+      <a href="#fitur">Fitur</a><a href="#cara">Cara pakai</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" id="navCta" href="#unduh">Unduh <span id="navVersion"></span></a>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="unduh">
       <div class="hero-text">
-        <p class="eyebrow">Untuk Windows 11 · iPhone &amp; iPad</p>
-        <h1>Kamera iPhone jadi webcam PC.<br><span>Tanpa aplikasi di iPhone.</span></h1>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Versi baru · Windows 11 · iPhone &amp; iPad</p>
+        <h1>Kamera iPhone jadi webcam PC.<br><span>Jernih, cepat, tanpa aplikasi di iPhone.</span></h1>
         <p class="lead">Pasang satu file di PC, buka Safari di iPhone, masukkan kode dan PIN. Kamera langsung muncul sebagai
           <b>LensBridge Camera</b> di Zoom, Teams, Google Meet, OBS, dan aplikasi lain.</p>
         <div class="cta">
-          <a id="downloadBtn" class="btn" href="#" download>
-            <span class="btn-title">Unduh untuk Windows</span>
-            <span class="btn-sub" id="btnSub">setupinstaller.exe</span>
+          <a id="downloadBtn" class="btn" href="#" rel="nofollow">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><span class="btn-title">Unduh untuk Windows</span><span class="btn-sub" id="btnSub">LensBridge-Setup.exe</span></span>
           </a>
-          <p class="cta-note" id="ctaNote">Software dan driver kamera virtual terpasang sekaligus.</p>
+          <p class="cta-note" id="ctaNote">Gratis · 64-bit · aplikasi + driver kamera virtual dalam satu installer</p>
         </div>
       </div>
+
       <div class="hero-art" aria-hidden="true">
-        <div class="pc">
-          <div class="pc-screen">
-            <div class="pc-code"><small>KODE</small>K7M-2QX</div>
-            <div class="pc-code pin"><small>PIN</small>482 915</div>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>LensBridge</span></div>
+          <div class="win-body">
+            <div class="win-preview"><div class="person"></div></div>
+            <div class="win-side">
+              <b>Percantik</b>
+              <div class="sl"><span>Haluskan kulit</span><em class="v60"></em></div>
+              <div class="sl"><span>Kecerahan</span><em class="v50"></em></div>
+              <div class="sl"><span>Kehangatan</span><em class="v40"></em></div>
+              <div class="tag">Landscape-kan</div>
+            </div>
           </div>
         </div>
-        <div class="phone"><div class="phone-screen"><span class="ring big"></span></div></div>
+        <div class="phone"><div class="phone-screen"><div class="person small"></div><span class="pro">PRO</span><span class="rec"></span></div></div>
       </div>
     </section>
 
-    <section class="steps" aria-labelledby="stepsTitle">
+    <section id="fitur" class="features" aria-labelledby="fiturTitle">
+      <h2 id="fiturTitle">Semua yang Anda butuhkan dari webcam</h2>
+      <div class="fgrid">
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <h3>Delay rendah</h3>
+          <p>Video langsung dari iPhone ke PC lewat Wi-Fi, encoder hardware iPhone, tanpa buffer berlebih. Terasa seperti kamera, bukan siaran.</p>
+        </article>
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>
+          <h3>Percantik</h3>
+          <p>Haluskan kulit, kecerahan, kontras, saturasi, dan kehangatan. Preset Natural, Cerah, Lembut. Langsung terlihat di semua aplikasi.</p>
+        </article>
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3h8M8 21h8"/></svg>
+          <h3>Landscape-kan</h3>
+          <p>Pegang iPhone tegak atau miring, hasil tetap mendatar dan penuh. Orientasi dibaca otomatis dari sensor iPhone.</p>
+        </article>
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          <h3>Kamera Pro</h3>
+          <p>Zoom, EV, ISO, shutter, white balance, fokus manual, senter, pilih lensa Ultra Wide/Tele, dan blur latar bawaan iPhone.</p>
+        </article>
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Aman end-to-end</h3>
+          <p>PIN tidak pernah dikirim ke server. Video terenkripsi dari iPhone sampai PC. Kode diganti otomatis setelah 3× PIN salah.</p>
+        </article>
+        <article class="f">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 2 2 4-4"/></svg>
+          <h3>Pasang &amp; hapus bersih</h3>
+          <p>Installer modern, izin Windows Firewall otomatis, dan uninstaller yang bisa menghapus semua data dari PC.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cara" class="steps" aria-labelledby="stepsTitle">
       <h2 id="stepsTitle">Cara pakai</h2>
       <ol>
-        <li><b>Jalankan setupinstaller.exe</b><span>Klik "Ya" saat Windows meminta izin administrator. Software dan driver kamera terpasang otomatis.</span></li>
+        <li><b>Jalankan LensBridge-Setup.exe</b><span>Klik <em>Pasang</em>. Saat Windows bertanya izin administrator, pilih <em>Ya</em>.</span></li>
         <li><b>Buka LensBridge di PC</b><span>Control Panel menampilkan kode, PIN, dan kode QR.</span></li>
         <li><b>Buka Safari di iPhone</b><span id="phoneStep">Masuk ke alamat yang tertera di Control Panel (atau pindai QR), lalu ketik kode dan PIN.</span></li>
-        <li><b>Pilih "LensBridge Camera"</b><span>Di Zoom/Teams/OBS. Atur resolusi, frame rate, dan kualitas dari Control Panel.</span></li>
+        <li><b>Pilih "LensBridge Camera"</b><span>Di Zoom/Teams/Meet/OBS. Atur resolusi, frame rate, kualitas, dan Percantik dari Control Panel.</span></li>
       </ol>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Persyaratan</h3>
-        <ul>
-          <li>Windows 11 (build 22000 atau lebih baru), 64-bit</li>
-          <li>iPhone/iPad dengan iOS/iPadOS 15+ dan Safari</li>
-          <li>Koneksi internet di PC dan iPhone (Wi-Fi yang sama = latensi terendah)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Keamanan</h3>
-        <ul>
-          <li>PIN tidak pernah dikirim ke server (PAKE)</li>
-          <li>Video terenkripsi end-to-end (DTLS-SRTP)</li>
-          <li>Kode dan PIN diganti otomatis setelah 3× PIN salah</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Windows SmartScreen</h3>
-        <p>Bila muncul "Windows melindungi PC Anda", pilih <b>Info selengkapnya</b> › <b>Tetap jalankan</b>. Cocokkan dulu checksum di bawah dengan file yang Anda unduh.</p>
-      </div>
+    <section id="faq" class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Pertanyaan umum</h2>
+      <details>
+        <summary>Muncul "Windows melindungi PC Anda". Aman?</summary>
+        <p>Itu SmartScreen untuk aplikasi yang belum banyak diunduh. Pilih <b>Info selengkapnya › Tetap jalankan</b>. Bila ragu, cocokkan dulu SHA-256 file Anda dengan yang tertulis di bagian Rilis di bawah (PowerShell: <code>Get-FileHash .\LensBridge-Setup.exe</code>).</p>
+      </details>
+      <details>
+        <summary>Bagaimana mendapat delay paling rendah dan gambar paling jernih?</summary>
+        <p>Sambungkan iPhone dan PC ke Wi-Fi yang sama (5 GHz lebih baik) dan biarkan opsi <b>Izinkan di Windows Firewall</b> tercentang saat memasang. Control Panel menampilkan jalur koneksi: <b>P2P jaringan lokal</b> adalah yang tercepat.</p>
+      </details>
+      <details>
+        <summary>Di Wi-Fi kos/kantor tertulis "Server offline".</summary>
+        <p>Versi 2.0 otomatis mengatasi DNS yang diblokir dan IPv6 yang rusak, tanpa mengubah pengaturan Windows. Bila Wi-Fi memblokir koneksi antar perangkat, video tetap tersambung lewat internet (delay sedikit lebih tinggi).</p>
+      </details>
+      <details>
+        <summary>Cara menghapus LensBridge?</summary>
+        <p>Pengaturan › Aplikasi › Aplikasi terinstal › <b>LensBridge</b> › Copot pemasangan. Uninstaller menghapus aplikasi, kamera virtual, shortcut, aturan firewall, dan (bila dipilih) semua data serta pengaturan.</p>
+      </details>
+      <details>
+        <summary>Apakah butuh aplikasi di iPhone?</summary>
+        <p>Tidak. Cukup Safari (iOS/iPadOS 15 ke atas). Untuk tampilan tanpa bilah Safari: Bagikan › Tambah ke Layar Utama.</p>
+      </details>
     </section>
 
     <section class="release" aria-labelledby="releaseTitle">
-      <h2 id="releaseTitle">Rilis <span id="relVersion">–</span></h2>
-      <p class="meta" id="relMeta"></p>
+      <div class="rel-head">
+        <h2 id="releaseTitle">Rilis <span id="relVersion">–</span></h2>
+        <p class="meta" id="relMeta"></p>
+      </div>
       <ul id="relNotes"></ul>
+      <div class="req">
+        <span>Windows 11 (build 22000+), 64-bit</span><span>iPhone/iPad iOS 15+ dengan Safari</span><span>Internet di PC &amp; iPhone</span>
+      </div>
       <details id="checksum" hidden>
-        <summary>SHA-256</summary>
+        <summary>SHA-256 installer</summary>
         <code id="sha"></code>
-        <p class="hint">PowerShell: <code>Get-FileHash .\setupinstaller.exe</code></p>
       </details>
-      <p class="hint">Untuk menghapus: Pengaturan › Aplikasi › LensBridge › Copot pemasangan.</p>
     </section>
   </main>
 
-  <footer class="foot">LensBridge · <span id="footVersion"></span></footer>
+  <footer class="foot"><img src="icons/icon-192.png" alt="" width="18" height="18"> LensBridge · <span id="footVersion"></span></footer>
 </body>
 </html>

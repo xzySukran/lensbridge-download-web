@@ -1,5 +1,14 @@
 # Changelog – download-web
 
+## 1.2.0 – 2026-12-22
+
+- Tampilan baru: hero dengan pratinjau Control Panel, kartu fitur versi 2.0, cara pakai, FAQ (SmartScreen, delay, Wi-Fi kos, cara menghapus), info rilis.
+- Tidak ada lagi data pribadi di halaman: installer disajikan dari domain ini (`download/LensBridge-Setup.exe`), bukan dari akun/repo GitHub. Alamat sumber disimpan di `release.json` yang tidak ikut dipublikasikan.
+- Contoh kode/PIN yang tampak asli dihapus dari ilustrasi.
+- Header keamanan lebih ketat (HSTS, X-Frame-Options, COOP/CORP, Referrer-Policy no-referrer).
+- `npm test` menolak deploy bila ada alamat GitHub, token, Account ID, atau email di folder `public/`.
+- Ikon baru.
+
 ## 1.0.0 – 2026-12-21
 
 - Halaman unduh `setupinstaller.exe` yang membaca `latest.json`.

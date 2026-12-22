@@ -1,5 +1,6 @@
-# Dipakai bila folder download-web dijadikan repo sendiri.
-# Repo "system" memicu event `desktop-release` setelah merilis setupinstaller.exe.
+# Deploy halaman unduh. Installer diunduh dari GitHub Release saat deploy lalu disajikan
+# dari domain ini (public/download/), jadi halaman tidak menampilkan akun/repo GitHub.
+# Repo "system" memicu event `desktop-release` setelah merilis installer baru.
 name: deploy
 on:
   push: { branches: [main] }
@@ -15,19 +16,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Apply release from the system repo
+      - name: Record the new desktop release (from the system repo)
         if: github.event_name == 'repository_dispatch'
         env: { P: "${{ toJson(github.event.client_payload) }}" }
         run: |
-          v=$(echo "$P" | jq -r .version); url=$(echo "$P" | jq -r .url)
-          sha=$(echo "$P" | jq -r .sha256); size=$(echo "$P" | jq -r .size)
-          node scripts/set-latest.mjs --version "$v" --url "$url"
-          jq --arg s "$sha" --argjson n "$size" '.sha256=$s | .size=$n' public/latest.json > l.tmp && mv l.tmp public/latest.json
+          jq --argjson p "$P" --arg d "$(date -u +%F)" \
+            '.version=$p.version | .source_url=$p.url | .sha256=$p.sha256 | .size=($p.size|tonumber) | .released=$d' \
+            release.json > r.tmp && mv r.tmp release.json
           git config user.name lensbridge-release; git config user.email release@users.noreply.github.com
-          git commit -am "desktop $v" && git push
+          git commit -am "desktop $(jq -r .version release.json)" && git push
       - run: npm ci || npm install
-      - run: npm test
-      - if: github.event_name != 'pull_request'
+      - name: Fetch installer + write latest.json
+        run: |
+          code=0; node scripts/build-release.mjs || code=$?
+          if [ $code -eq 2 ]; then
+            echo "::warning title=Installer belum dirilis::Halaman lama tetap aktif. Deploy otomatis berjalan lagi setelah desktop-release selesai (DOWNLOAD_WEB_TOKEN), atau jalankan workflow ini ulang."
+            echo "SKIP_DEPLOY=1" >> "$GITHUB_ENV"
+          elif [ $code -ne 0 ]; then exit $code; fi
+      - if: env.SKIP_DEPLOY != '1'
+        run: npm test
+      - if: github.event_name != 'pull_request' && env.SKIP_DEPLOY != '1'
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

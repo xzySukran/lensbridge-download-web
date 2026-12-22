@@ -1,40 +1,22 @@
-# download-web – halaman unduh setupinstaller.exe
+# download-web – halaman unduh LensBridge untuk Windows
 
-Halaman publik tempat pengguna mengunduh `setupinstaller.exe`: satu file yang memasang software Control Panel dan driver kamera virtual sekaligus.
+Halaman publik tempat pengguna mengunduh `LensBridge-Setup.exe`: satu installer yang memasang software Control Panel dan driver kamera virtual sekaligus.
 
 * **Deploy:** Worker statis `lensbridge` → `https://lensbridge.<akun>.workers.dev`
-* **Data rilis:** `public/latest.json`, satu-satunya file yang berubah saat ada versi baru. Halaman membacanya saat dibuka, dan aplikasi PC membacanya untuk cek pembaruan.
-* **Versi halaman:** `VERSION` (terpisah dari versi software PC di `latest.json`)
+* **Data rilis (privat):** `release.json` – versi, catatan rilis, dan alamat sumber installer (GitHub Release). File ini **tidak** dipublikasikan.
+* **Data rilis (publik):** `public/latest.json` dibuat otomatis dari `release.json` tanpa alamat sumber. Halaman membacanya saat dibuka, dan aplikasi PC membacanya untuk cek pembaruan.
+* **Installer** diunduh dari sumbernya saat deploy ke `public/download/LensBridge-Setup.exe` (tidak masuk git) dan disajikan dari domain ini, jadi pengunjung tidak melihat akun/repo GitHub. Batas: 25 MiB per file (Workers static assets).
+* **Versi halaman:** `VERSION` (terpisah dari versi software PC).
 
 ```bash
 npm install
-npm test        # validasi latest.json
+npm run build   # unduh installer + tulis public/latest.json
+npm test        # validasi + tolak bila ada data pribadi di public/
 npm run deploy
 ```
 
 ## Merilis versi software baru
 
-Biasanya otomatis: tag `desktop-vX.Y.Z` di repo memicu build installer, GitHub Release, pembaruan `latest.json`, dan deploy halaman ini. Secara manual:
+Otomatis: tag `desktop-vX.Y.Z` di repo system membangun installer, membuat GitHub Release, lalu (bila secret `DOWNLOAD_WEB_TOKEN` diset di repo system) memperbarui `release.json` di sini dan men-deploy halaman.
 
-```bash
-node scripts/set-latest.mjs --version 1.1.0 \
-  --file path/ke/setupinstaller.exe \
-  --url https://github.com/AKUN/lensbridge/releases/download/desktop-v1.1.0/setupinstaller.exe \
-  --note "Perbaikan …" --note "Fitur baru …"
-npm run deploy
-```
-
-`--file` menghitung ukuran dan SHA-256 secara otomatis. Tanpa `--url` (`"url": ""`), tombol mengarah ke `public/downloads/setupinstaller.exe`. Ini hanya bisa dipakai bila file ≤ 25 MiB (batas file statis Workers); untuk file lebih besar pakai GitHub Releases.
-
-## Isi `latest.json`
-
-```json
-{
-  "version": "1.0.0", "released": "2026-12-21", "file": "setupinstaller.exe",
-  "url": "https://github.com/…/setupinstaller.exe", "sha256": "…", "size": 0,
-  "min_windows_build": 22000,
-  "page": "https://lensbridge.<akun>.workers.dev/",
-  "phone_url": "https://lensbridge-cam.<akun>.workers.dev/",
-  "notes": ["…"]
-}
-```
+Manual: ubah `version`, `released`, `source_url`, dan `notes` di `release.json`, kosongkan `sha256`, lalu push. Workflow mengunduh installer, menghitung SHA-256 dan ukuran, lalu deploy.
