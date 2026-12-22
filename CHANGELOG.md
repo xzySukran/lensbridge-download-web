@@ -1,5 +1,10 @@
 # Changelog – download-web
 
+## 1.2.1 – 2026-12-23
+
+- Tombol **GitHub** berlogo di samping tombol unduh, ikon GitHub di navigasi, dan tautan di footer; semuanya mengarah ke repo utama `xzySukran/lensbridge`.
+- Pemeriksa data pribadi (`npm test`) kini mengizinkan tautan repo utama saja; tautan ke repo komponen dan alamat unduhan GitHub Release tetap ditolak.
+
 ## 1.2.0 – 2026-12-22
 
 - Tampilan baru: hero dengan pratinjau Control Panel, kartu fitur versi 2.0, cara pakai, FAQ (SmartScreen, delay, Wi-Fi kos, cara menghapus), info rilis.

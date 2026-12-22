@@ -21,7 +21,7 @@ code { font: 13px ui-monospace, Consolas, monospace; }
 .links { display: flex; gap: 22px; margin-left: auto; }
 .links a { color: var(--soft); text-decoration: none; font-size: 15px; }
 .links a:hover { color: var(--text); }
-.nav-cta { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; background: var(--panel); }
+.nav-cta { margin-left: 0; white-space: nowrap; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; background: var(--panel); }
 .nav-cta span { color: var(--muted); }
 
 /* hero */
@@ -42,6 +42,19 @@ h1 span { background: linear-gradient(90deg, #9aa4b1, #6b7684); -webkit-backgrou
 .btn-title { font-weight: 750; font-size: 18px; }
 .btn-sub { font-size: 13px; opacity: .78; }
 .cta-note { color: var(--muted); font-size: 14px; margin: 0; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.btn-gh { display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px; border-radius: 14px; text-decoration: none;
+  color: var(--text); background: linear-gradient(180deg, #1a2029, #12161c); border: 1px solid #2c3540;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+.btn-gh:hover { transform: translateY(-1px); border-color: #3d4a57; background: linear-gradient(180deg, #1f2631, #151a21); }
+.btn-gh:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn-gh > span { display: flex; flex-direction: column; }
+.btn-gh .btn-sub { opacity: .65; }
+.nav-gh { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--soft);
+  border: 1px solid var(--line); background: var(--panel); transition: color .12s ease, border-color .12s ease; }
+.nav-gh:hover { color: var(--text); border-color: #3d4a57; }
+.foot a { color: var(--soft); text-decoration: none; }
+.foot a:hover { color: var(--text); }
 
 /* hero art: control panel window + phone (decorative, no real data) */
 .hero-art { position: relative; height: 360px; }
@@ -115,7 +128,7 @@ h2 { font-size: 28px; letter-spacing: -0.015em; margin: 0 0 24px; }
   .fgrid { grid-template-columns: 1fr 1fr; }
   .steps ol { grid-template-columns: 1fr 1fr; }
   .links { display: none; }
-  .nav-cta { margin-left: auto; }
+  .nav-gh { margin-left: auto; }
 }
 @media (max-width: 560px) {
   .fgrid, .steps ol { grid-template-columns: 1fr; }

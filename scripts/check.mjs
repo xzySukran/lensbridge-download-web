@@ -15,7 +15,9 @@ assert.ok(Array.isArray(l.notes), 'notes');
 if (l.sha256) assert.match(l.sha256, /^[0-9a-f]{64}$/, 'sha256');
 
 // Published files must not reveal where the build comes from or any account data.
-const PRIVATE = [/github\.com/i, /githubusercontent/i, /\bsource_url\b/, /api[_-]?token/i, /account[_-]?id/i, /@gmail\./i, /GANTI-/];
+// Only the public project page https://github.com/xzySukran/lensbridge may be linked;
+// component repos and release/download sources may not.
+const PRIVATE = [/github\.com\/(?!xzySukran\/lensbridge["'\s<)])/i, /\/releases\/download\//i, /githubusercontent/i, /\bsource_url\b/, /api[_-]?token/i, /account[_-]?id/i, /@gmail\./i, /GANTI-/];
 function walk(dir) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
