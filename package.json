@@ -2,6 +2,7 @@
   "name": "lensbridge-download-web",
   "version": "1.2.2",
   "private": true,
+  "license": "MIT",
   "description": "LensBridge \u2013 halaman unduh installer Windows",
   "type": "module",
   "scripts": {

@@ -20,3 +20,8 @@ npm run deploy
 Otomatis: tag `desktop-vX.Y.Z` di repo system membangun installer, membuat GitHub Release, lalu (bila secret `DOWNLOAD_WEB_TOKEN` diset di repo system) memperbarui `release.json` di sini dan men-deploy halaman.
 
 Manual: ubah `version`, `released`, `source_url`, dan `notes` di `release.json`, kosongkan `sha256`, lalu push. Workflow mengunduh installer, menghitung SHA-256 dan ukuran, lalu deploy.
+
+
+## Lisensi
+
+[MIT](./LICENSE) © 2026 Muhammad Sukran.
